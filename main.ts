@@ -12,4 +12,13 @@ const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const outFile = join(outDir, "entry.txt");
 
 mkdirSync(outDir, { recursive: true });
+if (
+  PREDICTION.length < 1 ||
+  PREDICTION.length > 200 ||
+  PREDICTION.includes("\n")
+) {
+  throw new Error(
+    `prediction must be a single line of 1-200 chars, got ${PREDICTION.length}`
+  );
+}
 writeFileSync(outFile, PREDICTION + "\n", "utf8");
